@@ -35,7 +35,7 @@ export default function Hat() {
   const { data, isLoading } = useHatGetAll({
     query: debouncedQuery,
     page,
-    limit: 10,
+    limit: 4,
     sort: sort || undefined,
   })
 
