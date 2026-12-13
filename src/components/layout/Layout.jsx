@@ -39,6 +39,7 @@ const menuItems = [
     children: [
       { title: "List", type: "link", url: "/hat/list" },
       { title: "Add", type: "link", url: "/hat/add" },
+      { title: "Sắp xếp", type: "link", url: "/hat/reorder" },
     ],
   },
   {

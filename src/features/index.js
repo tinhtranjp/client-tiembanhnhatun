@@ -18,6 +18,7 @@ export { default as UploadVideo } from "@/features/Product/UploadVideo.jsx"
 export { default as Hat } from "@/features/Hat/Hat.jsx"
 export { default as AddHat } from "@/features/Hat/AddHat.jsx"
 export { default as UpdateHat } from "@/features/Hat/UpdateHat.jsx"
+export { default as HatReorder } from "@/features/Hat/Reorder.jsx"
 
 // Candle
 export { default as Candle } from "@/features/Candle/Candle.jsx"

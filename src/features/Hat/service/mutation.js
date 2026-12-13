@@ -72,3 +72,19 @@ export function useHatToggleStatus() {
     },
   })
 }
+
+export function useHatReorder() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (data) => hatApi.reorder(data),
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: hatKeys.list(),
+      })
+
+      toast.success("Sắp xếp mũ thành công.")
+    },
+  })
+}

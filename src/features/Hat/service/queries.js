@@ -8,6 +8,8 @@ export const hatKeys = {
 
   list: (params) => [...hatKeys.lists(), params],
 
+  allItems: () => [...hatKeys.all, "all"],
+
   details: (id) => [...hatKeys.all, "details", id],
 }
 
@@ -15,6 +17,14 @@ export const useHatGetAll = (params) => {
   return useQuery({
     queryKey: hatKeys.list(params),
     queryFn: () => hatApi.getHats(params),
+    refetchOnWindowFocus: false,
+  })
+}
+
+export const useHatGets = () => {
+  return useQuery({
+    queryKey: hatKeys.allItems(),
+    queryFn: hatApi.getAll,
     refetchOnWindowFocus: false,
   })
 }

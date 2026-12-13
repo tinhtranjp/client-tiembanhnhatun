@@ -36,6 +36,7 @@ import {
   CakeBaseSummary,
   CollectionsPage,
   StoreInfo,
+  HatReorder,
 } from "./features"
 import ScrollToTop from "./hook/ScrollToTop"
 import ImageZoomDialog from "./components/common/ImageZoomDiaLog"
@@ -101,6 +102,10 @@ function App() {
               <Route
                 element={<UpdateHat />}
                 path="/hat/:id/edit"
+              />
+              <Route
+                element={<HatReorder />}
+                path="/hat/reorder"
               />
               // Candle
               <Route
