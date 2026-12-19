@@ -1,19 +1,35 @@
-import { Box, Button, IconButton, Pagination, Stack, TextField, Typography } from "@mui/material"
+import {
+  Box,
+  Button,
+  IconButton,
+  Pagination,
+  Stack,
+  TextField,
+  Typography,
+  Select,
+  MenuItem,
+  FormControl,
+} from "@mui/material"
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded"
 import AddRoundedIcon from "@mui/icons-material/AddRounded"
 import { useEffect, useState } from "react"
 import { useGetProductList } from "./service/queries"
 import ProductCard from "./components/ProductCard"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useSearchParams } from "react-router-dom"
 import { useCollectionGetAll } from "../Collection/service/querries"
 import useOnBackPage from "@/hook/useOnBackPage"
 
 const LIMIT = 10
+
 function Product() {
   const [search, setSearch] = useState("")
   const [query, setQuery] = useState("")
   const [page, setPage] = useState(1)
+
   const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  const sort = searchParams.get("sort") ?? ""
 
   // Debounce search
   useEffect(() => {
@@ -25,11 +41,27 @@ function Product() {
     return () => clearTimeout(timer)
   }, [search])
 
+  // Handle sort and sync URL
+  const handleSortChange = (value) => {
+    const params = new URLSearchParams(searchParams)
+
+    if (value) {
+      params.set("sort", value)
+    } else {
+      params.delete("sort")
+    }
+
+    setSearchParams(params)
+    setPage(1)
+  }
+
   const { data, isLoading } = useGetProductList({
     query,
     page,
     limit: LIMIT,
+    ...(sort && { sort }),
   })
+
   const { data: collections } = useCollectionGetAll()
 
   const products = data?.data?.data ?? []
@@ -39,7 +71,9 @@ function Product() {
   const handlePageChange = (_, value) => {
     setPage(value)
   }
+
   const onBackPage = useOnBackPage("/product/list")
+
   return (
     <Box
       sx={{
@@ -57,8 +91,8 @@ function Product() {
         sx={{ mb: 2.5 }}
       >
         <Stack
-          direction={"row"}
-          justifyContent={"space-between"}
+          direction="row"
+          justifyContent="space-between"
         >
           <Box>
             <Typography
@@ -77,6 +111,7 @@ function Product() {
               Quản lý sản phẩm và nội dung AI tìm kiếm
             </Typography>
           </Box>
+
           <Box>
             <Button
               size="small"
@@ -119,6 +154,25 @@ function Product() {
               },
             }}
           />
+
+          {/* Sort */}
+          <FormControl
+            size="small"
+            sx={{ minWidth: 150 }}
+          >
+            <Select
+              value={sort}
+              onChange={(e) => handleSortChange(e.target.value)}
+              displayEmpty
+              sx={{ borderRadius: 2 }}
+            >
+              <MenuItem value="">Mới nhất</MenuItem>
+
+              <MenuItem value="price_asc">Giá thấp → cao</MenuItem>
+
+              <MenuItem value="price_desc">Giá cao → thấp</MenuItem>
+            </Select>
+          </FormControl>
 
           {/* Add */}
           <IconButton

@@ -6,6 +6,6 @@ export const hatApi = {
   getById: (id) => axiosClient.get("/hats/" + id).then((res) => res.data),
   add: (data) => axiosClient.post("/hats", data),
   update: (id, data) => axiosClient.put("/hats/" + id, data),
-  toggleStatus: (id) => axiosClient.patch(`/hats/${id}/status`),
+  toggleStatus: (id) => axiosClient.patch(`/hats/${id}/status`, {}),
   reorder: (data) => axiosClient.put("/hats/reorder", data),
 }
